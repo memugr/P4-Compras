@@ -1,10 +1,27 @@
+/**
+ *
+ * Crea la clase Producto
+ * @class Producto
+ */
 class Producto {
+  /**
+   * Crea una instancia de Producto.
+   * @param {*} nombre
+   * @param {*} precio
+   * @param {*} cantidad
+   * @memberof Producto
+   */
   constructor(nombre, precio, cantidad) {
     this.nombre = nombre;
     this.precio = precio;
     this.cantidad = cantidad;
   }
-
+  
+  /**
+   * Calcula el total del producto multiplicando el precio por la cantidad.
+   * @returns {number}
+   * @memberof Producto
+   */
   calcularTotal() {
     return this.precio * this.cantidad;
   }
