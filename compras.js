@@ -27,16 +27,38 @@ class Producto {
   }
 }
 
-
+/**
+ * Clase que representa un carrito de compras.
+ * Con las funcionalidades de agregar productos, calcular el total y vaciar el carrito.
+ *
+ * @class Carrito
+ */
 class Carrito {
+  /**
+   * Crea la instancia de Carrito.
+   * Contiene una array de productos que se agregan al carrito.
+   * @memberof Carrito
+   */
   constructor() {
     this.productos = [];
   }
 
+  /**
+   *Agrega los productos al carrito.
+   *
+   * @param {*} producto
+   * @memberof Carrito
+   */
   agregarProducto(producto) {
     this.productos.push(producto);
   }
 
+  /**
+   *Hace la suma de todos los productos del carrito.
+   *
+   * @return {*} 
+   * @memberof Carrito
+   */
   calcularTotalCarrito() {
     return this.productos.reduce(
       (total, producto) => total + producto.calcularTotal(),
@@ -44,6 +66,11 @@ class Carrito {
     );
   }
 
+  /**
+   *Vacia la array del carrito.
+   *
+   * @memberof Carrito
+   */
   vaciarCarrito() {
     this.productos = [];
   }
