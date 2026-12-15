@@ -76,17 +76,38 @@ class Carrito {
   }
 }
 
+/**
+ * Clase Usuario: representa a un usuario que puede agregar productos a su carrito y finalizar compras
+ */
 class Usuario {
+
+  /**
+   * Crea una instancia de Usuario
+   * @param {string} nombre
+   * @param {string} correo
+   * @memberof Usuario
+   */
   constructor(nombre, correo) {
     this.nombre = nombre;
     this.correo = correo;
     this.carrito = new Carrito();
   }
 
+  /**
+   * Agrega un producto al carrito del usuario
+   *
+   * @param {Producto} producto Producto a agregar al carrito
+   * @memberof Usuario
+   */
   agregarProductoAlCarrito(producto) {
     this.carrito.agregarProducto(producto);
   }
 
+  /**
+   * Finaliza la compra del usuario: calculando el total y vaciando el carrito
+   *
+   * @memberof Usuario
+   */
   finalizarCompra() {
     const total = this.carrito.calcularTotalCarrito();
     console.log(
